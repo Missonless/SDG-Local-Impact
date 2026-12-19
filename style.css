@@ -13,7 +13,7 @@
   --gap: 1rem;
 }
 
-:root[data-theme="dark"] {
+body.dark {
   --bg: #12161d;
   --surface: #1b212b;
   --text: #eef1f6;
@@ -46,9 +46,8 @@ a:hover {
   color: var(--brand-dark);
 }
 
-:focus-visible {
+:focus {
   outline: 3px solid #e08a00;
-  outline-offset: 2px;
 }
 
 .skip-link {
@@ -114,7 +113,7 @@ a:hover {
   cursor: pointer;
 }
 
-:root[data-theme="dark"] .site-header {
+body.dark .site-header {
   background: #0d2a47;
 }
 
@@ -215,7 +214,7 @@ button[type="submit"] {
   cursor: pointer;
 }
 
-:root[data-theme="dark"] button[type="submit"] {
+body.dark button[type="submit"] {
   color: #0b1320;
   background: var(--brand);
 }
@@ -262,6 +261,10 @@ button[type="submit"] {
   padding: 1rem;
   border: 2px dashed var(--border);
   border-radius: var(--radius);
+}
+
+.hidden {
+  display: none;
 }
 
 /* Cards: grid */
@@ -330,12 +333,12 @@ button[type="submit"] {
   cursor: pointer;
 }
 
-.fav-btn[aria-pressed="true"] {
+.fav-btn.saved {
   background: var(--brand-dark);
   color: #ffffff;
 }
 
-:root[data-theme="dark"] .fav-btn[aria-pressed="true"] {
+body.dark .fav-btn.saved {
   background: var(--brand);
   color: #0b1320;
 }
