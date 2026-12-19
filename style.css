@@ -1,0 +1,386 @@
+/* Colours and sizes live here so they are easy to change */
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --text: #1c2230;
+  --muted: #4a5365;
+  --brand: #0b5394;
+  --brand-dark: #083d6e;
+  --border: #c9ced8;
+  --error: #b00020;
+  --accent: #fff3c4;
+  --radius: 0.5rem;
+  --gap: 1rem;
+}
+
+:root[data-theme="dark"] {
+  --bg: #12161d;
+  --surface: #1b212b;
+  --text: #eef1f6;
+  --muted: #b6bfce;
+  --brand: #7db7f0;
+  --brand-dark: #a9d0f7;
+  --border: #3a4354;
+  --error: #ff8a9b;
+  --accent: #3a3315;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+}
+
+a {
+  color: var(--brand);
+}
+
+a:hover {
+  color: var(--brand-dark);
+}
+
+:focus-visible {
+  outline: 3px solid #e08a00;
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 0.5rem;
+  top: -3rem;
+  background: var(--surface);
+  color: var(--text);
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--brand);
+}
+
+.skip-link:focus {
+  top: 0.5rem;
+}
+
+/* Header: flexbox */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gap);
+  padding: 1rem;
+  background: var(--brand);
+  color: #ffffff;
+}
+
+.site-header h1 {
+  margin: 0;
+  font-size: 1.4rem;
+  margin-right: auto;
+}
+
+.nav-list {
+  display: flex;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-list a {
+  display: inline-block;
+  padding: 0.5rem 0.75rem;
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: var(--radius);
+}
+
+.nav-list a:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+#theme-toggle {
+  min-height: 2.5rem;
+  padding: 0.25rem 0.9rem;
+  border: 2px solid #ffffff;
+  border-radius: var(--radius);
+  background: transparent;
+  color: #ffffff;
+  font: inherit;
+  cursor: pointer;
+}
+
+:root[data-theme="dark"] .site-header {
+  background: #0d2a47;
+}
+
+main {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 1rem 2rem;
+}
+
+.panel {
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.panel h2 {
+  margin-top: 0;
+}
+
+.source-line {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+/* Form controls */
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0 0 var(--gap);
+  padding: 0;
+  border: 0;
+}
+
+.controls .field {
+  margin: 0;
+}
+
+label,
+legend {
+  font-weight: 600;
+  padding: 0;
+}
+
+input[type="text"],
+input[type="search"],
+input[type="number"],
+select {
+  min-height: 2.5rem;
+  padding: 0.4rem 0.6rem;
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--muted);
+  border-radius: var(--radius);
+}
+
+.field-check,
+.radio-row {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.radio-row {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.radio-row label {
+  margin-right: 1rem;
+  font-weight: 400;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+button[type="submit"] {
+  min-height: 2.75rem;
+  padding: 0.5rem 1.25rem;
+  font: inherit;
+  font-weight: 600;
+  color: #ffffff;
+  background: var(--brand-dark);
+  border: 0;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+:root[data-theme="dark"] button[type="submit"] {
+  color: #0b1320;
+  background: var(--brand);
+}
+
+.error {
+  margin: 0;
+  min-height: 0;
+  color: var(--error);
+  font-size: 0.9rem;
+}
+
+.form-status {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/* Summary */
+.summary {
+  margin: 1.25rem 0;
+  padding: 0.75rem 1rem;
+  background: var(--accent);
+  border-radius: var(--radius);
+}
+
+.summary dl {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.summary dt {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.summary dd {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.message {
+  padding: 1rem;
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+}
+
+/* Cards: grid */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: var(--gap);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: box-shadow 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+
+.card h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.card p {
+  margin: 0;
+}
+
+.card .meta {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.card ul {
+  margin: 0.25rem 0;
+  padding-left: 1.2rem;
+  font-size: 0.9rem;
+}
+
+.badge {
+  align-self: flex-start;
+  padding: 0.1rem 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--accent);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+}
+
+.fav-btn {
+  align-self: flex-start;
+  min-height: 2.5rem;
+  margin-top: auto;
+  padding: 0.25rem 0.9rem;
+  font: inherit;
+  color: var(--text);
+  background: transparent;
+  border: 2px solid var(--brand);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.fav-btn[aria-pressed="true"] {
+  background: var(--brand-dark);
+  color: #ffffff;
+}
+
+:root[data-theme="dark"] .fav-btn[aria-pressed="true"] {
+  background: var(--brand);
+  color: #0b1320;
+}
+
+.site-footer {
+  padding: 1rem;
+  text-align: center;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+}
+
+/* Tablet */
+@media (min-width: 48rem) {
+  .controls {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    align-items: end;
+  }
+
+  .summary dl {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  #report form {
+    max-width: 36rem;
+  }
+}
+
+/* Desktop */
+@media (min-width: 64rem) {
+  .site-header {
+    padding: 1rem 2rem;
+  }
+
+  .site-header h1 {
+    font-size: 1.8rem;
+  }
+
+  .panel {
+    padding: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+}
