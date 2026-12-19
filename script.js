@@ -63,18 +63,18 @@ const loadData = () => {
     });
 };
 
+const addOption = (select, text) => {
+  const opt = document.createElement("option");
+  opt.value = text;
+  opt.textContent = text;
+  select.appendChild(opt);
+};
+
 const fillCategoryLists = () => {
   const reportSelect = document.querySelector("#r-category");
   CATEGORIES.forEach((cat) => {
-    const opt1 = document.createElement("option");
-    opt1.value = cat;
-    opt1.textContent = cat;
-    categorySelect.append(opt1);
-
-    const opt2 = document.createElement("option");
-    opt2.value = cat;
-    opt2.textContent = cat;
-    reportSelect.append(opt2);
+    addOption(categorySelect, cat);
+    addOption(reportSelect, cat);
   });
 };
 
@@ -120,7 +120,7 @@ const sortPlaces = (list, how) => {
   } else if (how === "programs-desc") {
     copy.sort((a, b) => b.programs.length - a.programs.length);
   } else {
-    copy.sort((a, b) => a.name.localeCompare(b.name));
+    copy.sort((a, b) => (a.name > b.name ? 1 : -1));
   }
   return copy;
 };
@@ -129,12 +129,12 @@ const sortPlaces = (list, how) => {
 
 const showMessage = (text) => {
   messageBox.textContent = text;
-  messageBox.hidden = false;
+  messageBox.classList.remove("hidden");
 };
 
 const hideMessage = () => {
-  messageBox.hidden = true;
   messageBox.textContent = "";
+  messageBox.classList.add("hidden");
 };
 
 const makeCard = (place) => {
@@ -142,17 +142,17 @@ const makeCard = (place) => {
   const isFav = favourites.includes(id);
 
   const card = document.createElement("article");
-  card.className = "card";
+  card.classList.add("card");
 
   const title = document.createElement("h3");
   title.textContent = name;
 
   const badge = document.createElement("span");
-  badge.className = "badge";
+  badge.classList.add("badge");
   badge.textContent = category;
 
   const where = document.createElement("p");
-  where.className = "meta";
+  where.classList.add("meta");
   where.textContent = `${area} | ${ownership} college`;
 
   const affil = document.createElement("p");
@@ -168,34 +168,38 @@ const makeCard = (place) => {
   programs.forEach((prog) => {
     const li = document.createElement("li");
     li.textContent = prog;
-    list.append(li);
+    list.appendChild(li);
   });
 
-  card.append(title, badge, where, affil, year, count, list);
+  [title, badge, where, affil, year, count, list].forEach((el) => {
+    card.appendChild(el);
+  });
 
   if (note) {
     const noteP = document.createElement("p");
-    noteP.className = "meta";
+    noteP.classList.add("meta");
     noteP.textContent = `Note: ${note}`;
-    card.append(noteP);
+    card.appendChild(noteP);
   }
 
   if (website) {
     const link = document.createElement("a");
-    link.href = `https://${website}`;
+    link.setAttribute("href", `https://${website}`);
+    link.setAttribute("target", "_blank");
+    link.setAttribute("rel", "noopener");
     link.textContent = website;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    card.append(link);
+    card.appendChild(link);
   }
 
   const favBtn = document.createElement("button");
-  favBtn.type = "button";
-  favBtn.className = "fav-btn";
-  favBtn.dataset.id = id;
-  favBtn.setAttribute("aria-pressed", String(isFav));
+  favBtn.setAttribute("type", "button");
+  favBtn.classList.add("fav-btn");
+  favBtn.value = id;
+  if (isFav) {
+    favBtn.classList.add("saved");
+  }
   favBtn.textContent = isFav ? "Saved to favourites" : "Add to favourites";
-  card.append(favBtn);
+  card.appendChild(favBtn);
 
   return card;
 };
@@ -231,7 +235,7 @@ const updateSummary = (places) => {
 
 const render = () => {
   const places = getVisiblePlaces();
-  cardsBox.replaceChildren();
+  cardsBox.textContent = "";
 
   if (places.length === 0) {
     const text = favOnly.checked && favourites.length === 0
@@ -240,7 +244,7 @@ const render = () => {
     showMessage(text);
   } else {
     hideMessage();
-    places.forEach((place) => cardsBox.append(makeCard(place)));
+    places.forEach((place) => cardsBox.appendChild(makeCard(place)));
   }
 
   updateSummary(places);
@@ -263,7 +267,7 @@ cardsBox.addEventListener("click", (e) => {
   if (!btn) {
     return;
   }
-  toggleFavourite(Number(btn.dataset.id));
+  toggleFavourite(Number(btn.value));
 });
 
 // ---------- search, filter, sort ----------
@@ -290,13 +294,13 @@ const validateForm = (values) => {
   if (values.area.length < 3) {
     errors.push({ field: "area", text: "Please enter the area or street." });
   }
-  if (!values.ownership) {
+  if (values.ownership === "") {
     errors.push({ field: "ownership", text: "Please choose Community or Private." });
   }
-  if (!values.category) {
+  if (values.category === "") {
     errors.push({ field: "category", text: "Please choose an affiliation group." });
   }
-  if (!Number.isInteger(values.year) || values.year < 1900 || values.year > thisYear) {
+  if (Number.isNaN(values.year) || values.year % 1 !== 0 || values.year < 1900 || values.year > thisYear) {
     errors.push({ field: "year", text: `Enter a year between 1900 and ${thisYear}.` });
   }
   if (values.programs.length === 0) {
@@ -312,18 +316,21 @@ const clearErrors = () => {
   formStatus.textContent = "";
 };
 
+// new records get the next free id
+const nextId = () => allPlaces.reduce((max, place) => (place.id > max ? place.id : max), 0) + 1;
+
 reportForm.addEventListener("submit", (e) => {
   e.preventDefault();
   clearErrors();
 
-  const checked = reportForm.querySelector('input[name="ownership"]:checked');
+  const checked = document.querySelector("input[name='ownership']:checked");
   const values = {
-    name: reportForm.elements.name.value.trim(),
-    area: reportForm.elements.area.value.trim(),
+    name: document.querySelector("#r-name").value.trim(),
+    area: document.querySelector("#r-area").value.trim(),
     ownership: checked ? checked.value : "",
-    category: reportForm.elements.category.value,
-    year: Number(reportForm.elements.year.value),
-    programs: reportForm.elements.programs.value
+    category: document.querySelector("#r-category").value,
+    year: Number(document.querySelector("#r-year").value),
+    programs: document.querySelector("#r-programs").value
       .split(",")
       .map((p) => p.trim())
       .filter((p) => p !== "")
@@ -340,7 +347,7 @@ reportForm.addEventListener("submit", (e) => {
   }
 
   const newPlace = {
-    id: Date.now(),
+    id: nextId(),
     name: values.name,
     area: values.area,
     ownership: values.ownership,
@@ -366,16 +373,16 @@ reportForm.addEventListener("submit", (e) => {
 
 const applyTheme = (theme) => {
   if (theme === "dark") {
-    document.documentElement.dataset.theme = "dark";
+    document.body.classList.add("dark");
+    themeButton.textContent = "Light mode";
   } else {
-    delete document.documentElement.dataset.theme;
+    document.body.classList.remove("dark");
+    themeButton.textContent = "Dark mode";
   }
-  themeButton.setAttribute("aria-pressed", String(theme === "dark"));
-  themeButton.textContent = theme === "dark" ? "Light mode" : "Dark mode";
 };
 
 themeButton.addEventListener("click", () => {
-  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  const next = document.body.classList.contains("dark") ? "light" : "dark";
   localStorage.setItem(THEME_KEY, next);
   applyTheme(next);
 });
