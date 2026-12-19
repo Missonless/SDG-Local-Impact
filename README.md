@@ -4,7 +4,7 @@ Web Technology (BIT60124) Assignment 1, SDG local impact site.
 
 **Topic:** SDG 4, Quality Education. A list of 15 colleges and institutes around Baneshwor, Kathmandu.
 
-**Live site:** add your GitHub Pages link here.
+**Live site:** https://missonless.github.io/SDG-Local-Impact/
 
 ## What it does
 
