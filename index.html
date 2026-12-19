@@ -13,14 +13,14 @@
 
   <header class="site-header">
     <h1>Colleges Around Baneshwor</h1>
-    <nav aria-label="Main">
+    <nav>
       <ul class="nav-list">
         <li><a href="#about">About</a></li>
         <li><a href="#explore">Explore</a></li>
         <li><a href="#report">Report a place</a></li>
       </ul>
     </nav>
-    <button type="button" id="theme-toggle" aria-pressed="false">Dark mode</button>
+    <button type="button" id="theme-toggle">Dark mode</button>
   </header>
 
   <main>
@@ -51,10 +51,10 @@
     <section id="explore" class="panel">
       <h2>Explore the colleges</h2>
 
-      <form id="controls" class="controls" role="search" aria-label="Search and filter colleges">
+      <form id="controls" class="controls">
         <div class="field">
           <label for="search">Search by name, area or program</label>
-          <input type="search" id="search" name="search" placeholder="e.g. BBA, Thapagaun">
+          <input type="text" id="search" name="search" placeholder="e.g. BBA, Thapagaun">
         </div>
         <div class="field">
           <label for="category-filter">Affiliation group</label>
@@ -78,7 +78,7 @@
         </div>
       </form>
 
-      <div id="summary" class="summary" aria-live="polite">
+      <div id="summary" class="summary">
         <dl>
           <div><dt>Showing</dt><dd id="sum-count">0</dd></div>
           <div><dt>Average year started</dt><dd id="sum-avg">-</dd></div>
@@ -88,7 +88,7 @@
         </dl>
       </div>
 
-      <p id="message" class="message" role="status" hidden></p>
+      <p id="message" class="message hidden"></p>
 
       <div id="cards" class="cards"></div>
     </section>
@@ -100,14 +100,14 @@
       <form id="report-form" novalidate>
         <div class="field">
           <label for="r-name">College name</label>
-          <input type="text" id="r-name" name="name" required autocomplete="off">
-          <p class="error" id="err-name" role="alert"></p>
+          <input type="text" id="r-name" name="name" required>
+          <p class="error" id="err-name"></p>
         </div>
 
         <div class="field">
           <label for="r-area">Area or street</label>
-          <input type="text" id="r-area" name="area" required autocomplete="off">
-          <p class="error" id="err-area" role="alert"></p>
+          <input type="text" id="r-area" name="area" required>
+          <p class="error" id="err-area"></p>
         </div>
 
         <fieldset class="field">
@@ -118,7 +118,7 @@
             <input type="radio" id="r-private" name="ownership" value="Private">
             <label for="r-private">Private</label>
           </div>
-          <p class="error" id="err-ownership" role="alert"></p>
+          <p class="error" id="err-ownership"></p>
         </fieldset>
 
         <div class="field">
@@ -126,23 +126,23 @@
           <select id="r-category" name="category" required>
             <option value="">Choose one</option>
           </select>
-          <p class="error" id="err-category" role="alert"></p>
+          <p class="error" id="err-category"></p>
         </div>
 
         <div class="field">
           <label for="r-year">Year established (AD)</label>
           <input type="number" id="r-year" name="year" min="1900" max="2026" required>
-          <p class="error" id="err-year" role="alert"></p>
+          <p class="error" id="err-year"></p>
         </div>
 
         <div class="field">
           <label for="r-programs">Programs (separate with commas)</label>
           <input type="text" id="r-programs" name="programs" required placeholder="BBA, BCA, MBA">
-          <p class="error" id="err-programs" role="alert"></p>
+          <p class="error" id="err-programs"></p>
         </div>
 
         <button type="submit">Add this place</button>
-        <p id="form-status" class="form-status" role="status"></p>
+        <p id="form-status" class="form-status"></p>
       </form>
     </section>
   </main>
