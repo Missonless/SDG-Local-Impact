@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Colleges Around Baneshwor | SDG 4 Local Impact</title>
+  <meta name="description" content="A directory of 15 colleges and institutes around Baneshwor, Kathmandu, made for the Web Technology assignment on SDG 4.">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#explore">Skip to the college list</a>
+
+  <header class="site-header">
+    <h1>Colleges Around Baneshwor</h1>
+    <nav aria-label="Main">
+      <ul class="nav-list">
+        <li><a href="#about">About</a></li>
+        <li><a href="#explore">Explore</a></li>
+        <li><a href="#report">Report a place</a></li>
+      </ul>
+    </nav>
+    <button type="button" id="theme-toggle" aria-pressed="false">Dark mode</button>
+  </header>
+
+  <main>
+    <section id="about" class="panel">
+      <h2>Why this matters</h2>
+      <p>
+        This site is about <strong>SDG 4, Quality Education</strong>. Target 4.3 says that by 2030
+        everyone should have equal access to affordable and good technical, vocational and
+        university education.
+      </p>
+      <p>
+        Baneshwor is a busy part of Kathmandu and a lot of students come here after SEE or +2.
+        The problem is not a lack of colleges. Edusanjal lists <strong>362 colleges</strong> in
+        Kathmandu district alone. The problem is that a student has to work out which one is
+        affiliated to which university, what it teaches and who runs it, and the information is
+        scattered over many sites that sometimes disagree.
+      </p>
+      <p>
+        So I collected 15 places near Baneshwor in one list. You can search it, filter it and
+        sort it by the year each place started.
+      </p>
+      <p class="source-line">
+        Figure source: Edusanjal, college list for Kathmandu district (edusanjal.com/college/district/kathmandu/).
+        Target wording: United Nations, Sustainable Development Goal 4 (un.org/sustainabledevelopment/education/).
+      </p>
+    </section>
+
+    <section id="explore" class="panel">
+      <h2>Explore the colleges</h2>
+
+      <form id="controls" class="controls" role="search" aria-label="Search and filter colleges">
+        <div class="field">
+          <label for="search">Search by name, area or program</label>
+          <input type="search" id="search" name="search" placeholder="e.g. BBA, Thapagaun">
+        </div>
+        <div class="field">
+          <label for="category-filter">Affiliation group</label>
+          <select id="category-filter" name="category-filter">
+            <option value="all">All groups</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="sort">Sort by</label>
+          <select id="sort" name="sort">
+            <option value="name-asc">Name (A to Z)</option>
+            <option value="year-asc">Established (oldest first)</option>
+            <option value="year-desc">Established (newest first)</option>
+            <option value="programs-desc">Programs (most first)</option>
+            <option value="programs-asc">Programs (fewest first)</option>
+          </select>
+        </div>
+        <div class="field field-check">
+          <input type="checkbox" id="fav-only" name="fav-only">
+          <label for="fav-only">Show favourites only</label>
+        </div>
+      </form>
+
+      <div id="summary" class="summary" aria-live="polite">
+        <dl>
+          <div><dt>Showing</dt><dd id="sum-count">0</dd></div>
+          <div><dt>Average year started</dt><dd id="sum-avg">-</dd></div>
+          <div><dt>Oldest</dt><dd id="sum-oldest">-</dd></div>
+          <div><dt>Community campuses</dt><dd id="sum-community">0</dd></div>
+          <div><dt>Programs listed</dt><dd id="sum-programs">0</dd></div>
+        </dl>
+      </div>
+
+      <p id="message" class="message" role="status" hidden></p>
+
+      <div id="cards" class="cards"></div>
+    </section>
+
+    <section id="report" class="panel">
+      <h2>Report a new place</h2>
+      <p>Know a college near Baneshwor that is missing? Add it here. It is saved in your browser only.</p>
+
+      <form id="report-form" novalidate>
+        <div class="field">
+          <label for="r-name">College name</label>
+          <input type="text" id="r-name" name="name" required autocomplete="off">
+          <p class="error" id="err-name" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label for="r-area">Area or street</label>
+          <input type="text" id="r-area" name="area" required autocomplete="off">
+          <p class="error" id="err-area" role="alert"></p>
+        </div>
+
+        <fieldset class="field">
+          <legend>Type of college</legend>
+          <div class="radio-row">
+            <input type="radio" id="r-community" name="ownership" value="Community">
+            <label for="r-community">Community</label>
+            <input type="radio" id="r-private" name="ownership" value="Private">
+            <label for="r-private">Private</label>
+          </div>
+          <p class="error" id="err-ownership" role="alert"></p>
+        </fieldset>
+
+        <div class="field">
+          <label for="r-category">Affiliation group</label>
+          <select id="r-category" name="category" required>
+            <option value="">Choose one</option>
+          </select>
+          <p class="error" id="err-category" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label for="r-year">Year established (AD)</label>
+          <input type="number" id="r-year" name="year" min="1900" max="2026" required>
+          <p class="error" id="err-year" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label for="r-programs">Programs (separate with commas)</label>
+          <input type="text" id="r-programs" name="programs" required placeholder="BBA, BCA, MBA">
+          <p class="error" id="err-programs" role="alert"></p>
+        </div>
+
+        <button type="submit">Add this place</button>
+        <p id="form-status" class="form-status" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Made for Web Technology (BIT60124), Phoenix College of Management.</p>
+    <p>Where each record came from is written in <a href="sources.md">sources.md</a>. Details were last checked on 19 December 2026 and may have changed, so please confirm with the college before applying.</p>
+  </footer>
+</body>
+</html>
