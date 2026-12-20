@@ -1,7 +1,7 @@
 # AI Log
 
 ## How I used AI
-I mainly use Claude and ChatGpt to complete this assignment. I used to generate a framework and take in the reference of how a website like this should be built.
+I mainly use Claude and ChatGpt to complete this assignment. I used it to generate a framework and take in the reference of how a website like this should be built.
 
 ## The 5 most important prompts
 1. Planning the website framework and structure
