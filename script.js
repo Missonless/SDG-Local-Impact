@@ -90,8 +90,8 @@ const readUrlFilter = () => {
 // ---------- filtering and sorting ----------
 
 const matchesSearch = (place, text) => {
-  const { name, area, programs } = place;
-  const haystack = `${name} ${area} ${programs.join(" ")}`.toLowerCase();
+  const { name, area, affiliation, programs } = place;
+  const haystack = `${name} ${area} ${affiliation} ${programs.join(" ")}`.toLowerCase();
   return haystack.includes(text);
 };
 
